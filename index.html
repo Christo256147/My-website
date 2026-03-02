@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Stylist</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #faf8f5;
+      color: #3a3028;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8b6f5a;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3a3028;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover { color: #8b6f5a; }
+
+    /* ── Hero section ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, #f5ede4 0%, #faf8f5 60%, #ede8e1 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(139, 111, 90, 0.07);
+      top: -100px;
+      right: -150px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(139, 111, 90, 0.05);
+      bottom: -80px;
+      left: -100px;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8b6f5a;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      color: #3a3028;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: #8b6f5a;
+      font-style: italic;
+    }
+
+    .hero p {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 520px;
+      color: #6b5a4e;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.85rem 2.2rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #8b6f5a;
+      color: #fff;
+      border: 2px solid #8b6f5a;
+    }
+
+    .btn-primary:hover {
+      background: #7a5f4b;
+      border-color: #7a5f4b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #8b6f5a;
+      border: 2px solid #8b6f5a;
+    }
+
+    .btn-outline:hover {
+      background: #8b6f5a;
+      color: #fff;
+    }
+
+    /* ── Services section ── */
+    .services {
+      padding: 5rem 3rem;
+      background: #fff;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8b6f5a;
+      margin-bottom: 0.8rem;
+    }
+
+    .services h2 {
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: #3a3028;
+      margin-bottom: 3rem;
+    }
+
+    .cards {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 220px;
+      max-width: 280px;
+      padding: 2.5rem 1.8rem;
+      border: 1px solid #ede8e1;
+      border-radius: 4px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(139, 111, 90, 0.12);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #3a3028;
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: #6b5a4e;
+      line-height: 1.7;
+    }
+
+    /* ── Quote banner ── */
+    .quote {
+      background: #3a3028;
+      color: #faf8f5;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .quote blockquote {
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-style: italic;
+      font-weight: 400;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.7;
+      color: #f0e9e0;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b6f5a;
+      font-style: normal;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #2a221c;
+      color: #a8947f;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+    }
+
+    footer a { color: #c4a882; text-decoration: none; }
+    footer a:hover { color: #f0e9e0; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <span class="logo">Property Stylist</span>
+    <ul>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-tag">Interior &amp; Property Styling</p>
+    <h1>
+      Property
+      <span>Stylist</span>
+    </h1>
+    <p>
+      Transforming spaces into stunning homes that sell faster and for more.
+      Thoughtful styling that connects buyers with their future.
+    </p>
+    <div class="hero-buttons">
+      <a href="#" class="btn btn-primary">Book a Consultation</a>
+      <a href="#" class="btn btn-outline">View Portfolio</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services">
+    <p class="section-label">What We Offer</p>
+    <h2>Our Services</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🏡</div>
+        <h3>Pre-Sale Styling</h3>
+        <p>Presenting your property at its absolute best to maximise sale price and minimise days on market.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛋️</div>
+        <h3>Furniture Hire</h3>
+        <p>Curated furniture and accessories sourced and installed to create a warm, aspirational feel.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Colour Consultation</h3>
+        <p>Expert colour palettes selected to complement your property and appeal to target buyers.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Space Planning</h3>
+        <p>Intelligent furniture placement and flow to make every room feel spacious and purposeful.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote banner -->
+  <div class="quote">
+    <blockquote>
+      "Great styling doesn't just decorate a space — it tells the story of the life you could live there."
+      <cite>— Property Stylist</cite>
+    </blockquote>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Property Stylist &nbsp;|&nbsp; <a href="#">hello@propertystylist.com</a></p>
+  </footer>
+
+</body>
+</html>
